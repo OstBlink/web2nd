@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Огнестрельное оружие</title>
+    <script src="JavaScript/data.js"></script>
+    <script src="JavaScript/main.js"></script>
+    <script src="JavaScript/table.js"></script>
+    <script src="JavaScript/filter.js"></script>
+    <script src="JavaScript/sort.js"></script>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 6px 10px; text-align: left; }
+        th { background-color: #c9b99a; }
+        form p { margin: 6px 0; }
+    </style>
+</head>
+<body bgcolor="#fdf6f0">
+    <h2 align="center">Меню</h2>
+    <p align="center">
+        <a href="index.html">Главная</a> |
+        <a href="ak47.html">АК-47</a> |
+        <a href="#">Список огнестрельного оружия</a>
+    </p>
+    <hr>
+
+    <details>
+        <summary>Фильтр</summary>
+        <form id="filter">
+            <p>
+                <label>Название: <input type="text" id="name"></label>
+            </p>
+            <p>
+                <label>Калибр (мм):</label>
+                от <input type="number" id="caliberFrom" min="0" step="0.01">
+                до <input type="number" id="caliberTo" min="0" step="0.01">
+            </p>
+            <p>
+                <label>Страна:
+                    <select id="country">
+                        <option value="">Нет</option>
+                        <option>СССР (Россия)</option>
+                        <option>США</option>
+                        <option>Германия</option>
+                        <option>Австрия</option>
+                        <option>Бельгия</option>
+                        <option>Великобритания</option>
+                        <option>Китай</option>
+                        <option>Франция</option>
+                        <option>Израиль</option>
+                        <option>Италия</option>
+                    </select>
+                </label>
+            </p>
+            <p>
+                <label>Год изготовления:</label>
+                от <input type="number" id="yearFrom" min="1800" max="2100">
+                до <input type="number" id="yearTo" min="1800" max="2100">
+            </p>
+            <p>
+                <label>Стоимость (USD):</label>
+                от <input type="number" id="priceFrom" min="0">
+                до <input type="number" id="priceTo" min="0">
+            </p>
+            <input type="button" id="btnFind" value="Найти">
+            <input type="button" id="btnClearFilter" value="Очистить фильтры">
+        </form>
+    </details>
+
+    <details>
+        <summary>Сортировка</summary>
+        <form id="sort">
+            <p>
+                Первый уровень:
+                <select id="fieldsFirst"></select>
+                по убыванию? <input type="checkbox" id="fieldsFirstDesc">
+            </p>
+            <p>
+                Второй уровень:
+                <select id="fieldsSecond"></select>
+                по убыванию? <input type="checkbox" id="fieldsSecondDesc">
+            </p>
+            <p>
+                Третий уровень:
+                <select id="fieldsThird"></select>
+                по убыванию? <input type="checkbox" id="fieldsThirdDesc">
+            </p>
+            <input type="button" id="btnSort" value="Сортировать">
+            <input type="button" id="btnSortClr" value="Сбросить сортировку">
+        </form>
+    </details>
+
+    <hr>
+    <table id="list"></table>
+    <hr>
+
+    <footer>
+        <p>Выполнил: Щуров Д.С., группа Б9123-09.03.04 (2)</p>
+    </footer>
+</body>
+</html>
