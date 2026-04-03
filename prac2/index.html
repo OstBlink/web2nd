@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Практическая 2</title>
+        <script src="http://d3js.org/d3.v7.min.js"></script>
+        <script src="JavaScript/image.js"></script>
+        <script src="JavaScript/path.js"></script>
+        <script src="JavaScript/main.js"></script>
+        <style>
+            input[type="number"] { width: 60px; }
+            form p { margin: 6px 0; }
+        </style>
+    </head>
+    <body>
+        <form id="setting">
+            <p>
+                Время анимации (мс): <input type="number" id="duration" value="4000" min="100" step="100">
+            </p>
+            <p>
+                Способ анимации:
+                <select id="easing">
+                    <option value="linear">linear</option>
+                    <option value="elastic">elastic</option>
+                    <option value="bounce">bounce</option>
+                </select>
+            </p>
+            <p>
+                Начальный масштаб: <input type="number" id="sx" value="1" step="0.1" min="0.1">
+                &nbsp; Конечный масштаб: <input type="number" id="sx2" value="1" step="0.1" min="0.1">
+            </p>
+            <p>
+                Начальный поворот: <input type="number" id="rot" value="0" min="-360" max="360">
+                &nbsp; Конечный поворот: <input type="number" id="rot2" value="360" min="-360" max="360">
+            </p>
+            <p>
+                <input type="button" id="btn-animate" value="Анимировать">
+                <input type="button" id="btn-clr" value="Очистить">
+            </p>
+        </form>
+        <svg></svg>
+    </body>
+</html>
